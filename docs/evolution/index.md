@@ -6,6 +6,12 @@
 
 <EvolutionTimeline />
 
+## 두 시점의 설계 비교
+
+서로 다른 Git 구현 시점의 소유권, 접근 방식, 생명주기, 남은 한계를 나란히 비교할 수 있습니다.
+
+<ArchitectureCompare />
+
 ## 단계별 구조적 변화
 
 ```mermaid
