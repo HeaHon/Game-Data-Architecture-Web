@@ -4,16 +4,7 @@
 
 ## 처리 흐름
 
-```mermaid
-flowchart TB
-  Template["JSON Template"] --> Factory[CardFactory]
-  Factory --> Instance["CardInstance / Grade / ResolvedVariables"]
-  Instance --> Trigger[ON_PLAY Trigger]
-  Trigger --> Processor[CardEffectProcessor]
-  Processor --> Registry[Action Handler Registry]
-  Registry --> Action[DEAL_DAMAGE]
-  Action --> Combat[CombatPipeline]
-```
+<div class="architecture-diagram" role="group" aria-label="카드 JSON → 액션 처리 흐름"><img src="/Game-Data-Architecture-Web/diagrams/cards.svg" alt="카드 템플릿, Factory, Instance, Trigger, Processor, Handler, CombatPipeline" loading="lazy" /></div>
 
 ## 등급별 변수 해결 예시
 

@@ -4,16 +4,7 @@
 DI · Data · Resource 세 프레임워크는 **현재 프로젝트에서 완성되거나 도입된 시스템이 아닙니다.** 향후 프로젝트에서 검증할 구조 제안입니다.
 :::
 
-```mermaid
-flowchart TB
-  Game[Game Application] --> Root[Composition Root]
-  Root --> DI[DI Framework]
-  Root --> Data[Data Framework]
-  Root --> Resource[Resource Framework]
-  DI --> DotNet[.NET API]
-  Data --> DotNet
-  Resource --> DotNet
-```
+<div class="architecture-diagram" role="group" aria-label="후속 프레임워크 구상 · 미구현"><img src="/Game-Data-Architecture-Web/diagrams/future.svg" alt="Composition Root, DI, Data, Resource framework와 .NET 기반 계층" loading="lazy" /></div>
 
 | 프레임워크 | 핵심 책임 |
 | --- | --- |

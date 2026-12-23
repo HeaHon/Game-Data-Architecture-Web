@@ -1,0 +1,10 @@
+flowchart TD
+  Card[Card / Status] --> Enqueue[CombatPipeline.Enqueue]
+  Enqueue --> Q[CombatActionQueue]
+  Q --> Source[Source Outgoing Modifiers]
+  Source --> Target[Target Incoming Modifiers]
+  Target --> Global[Global Modifiers]
+  Global --> Cancel{Cancelled?}
+  Cancel -->|Yes| Skip[Skip]
+  Cancel -->|No| Apply[Effect.Apply]
+  Apply --> Notify[After-Apply Notifications]

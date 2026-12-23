@@ -14,12 +14,7 @@
 
 ## 단계별 구조적 변화
 
-```mermaid
-flowchart LR
-  A["2026.09<br/>GameDatabaseManager<br/>+ 초기 DataScope"] --> B["2026.10<br/>계층형 DataScope<br/>리소스 직접 보유"]
-  B --> C["2026.12<br/>등록형 Container<br/>소유권과 해제 계약"]
-  C --> D["2026.12<br/>Holder / Handle<br/>상태 교체와 무효화"]
-```
+<div class="architecture-diagram" role="group" aria-label="아키텍처 발전 단계"><img src="/Game-Data-Architecture-Web/diagrams/evolution.svg" alt="2026년 9월 초기 관리자부터 Scope·Container·Holder까지 발전 과정" loading="lazy" /></div>
 
 ### 이 변천사를 해석할 때
 

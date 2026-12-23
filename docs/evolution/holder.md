@@ -8,12 +8,7 @@
 
 ## 설계
 
-```mermaid
-flowchart LR
-  Consumer[Consumer] --> Handle[Non-owning Handle]
-  Handle --> Holder[Stable Holder]
-  Holder --> State[Current State]
-```
+<div class="architecture-diagram" role="group" aria-label="Holder / Handle · 상태 간접 참조"><img src="/Game-Data-Architecture-Web/diagrams/holder.svg" alt="Consumer → Handle → Holder → 현재 상태 간접 참조" loading="lazy" /></div>
 
 | 연산 | Holder 처리 | 기존 Handle |
 | --- | --- | --- |

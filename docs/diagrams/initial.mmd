@@ -1,0 +1,8 @@
+flowchart TB
+  G[GameDatabaseManager] --> S[StaticRoot]
+  G --> P[Persistent]
+  G --> I[Scope ID Index]
+  S --> DS[DataScope]
+  P --> DS
+  DS --> L[Local State by String Key]
+  DS --> A[Addressable Container]
