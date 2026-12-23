@@ -14,7 +14,7 @@
 
 ## 단계별 구조적 변화
 
-<div class="architecture-diagram" role="group" aria-label="아키텍처 발전 단계"><img src="/diagrams/evolution.svg" alt="2026년 9월 초기 관리자부터 Scope·Container·Holder까지 발전 과정" loading="lazy" /></div>
+<DiagramViewer diagram="evolution" />
 
 ### 이 변천사를 해석할 때
 

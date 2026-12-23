@@ -2,7 +2,7 @@
 
 카드와 상태이상이 생성하는 효과를 공통 실행 경로로 전달해 Modifier, 무효화, 효과 적용, 사후 통지를 처리합니다.
 
-<div class="architecture-diagram" role="group" aria-label="Combat Pipeline · 효과 처리"><img src="/diagrams/combat.svg" alt="효과 큐, 소스·타깃·글로벌 Modifier, 취소 검사, Apply, Notify 처리" loading="lazy" /></div>
+<DiagramViewer diagram="combat" />
 
 ## 카드 실행에서 CombatPipeline까지
 
