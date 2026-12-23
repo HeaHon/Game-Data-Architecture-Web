@@ -64,9 +64,56 @@ const catalog: Record<DiagramKey, Summary> = {
 const current = computed(() => catalog[props.diagram])
 const path = computed(() => '/Game-Data-Architecture-Web/diagrams/' + props.diagram + '.svg')
 const detailed = ref(false)
-const zoom = ref(125)
+const zoom = ref(100)
+const viewport = ref<HTMLDivElement | null>(null)
+const dragging = ref(false)
+const dimensions: Record<DiagramKey, number> = {
+  initial: 882, scope: 1152, container: 1152, holder: 1318,
+  evolution: 1318, future: 882, cards: 480, combat: 612
+}
+const imageWidth = computed(() => Math.round(dimensions[props.diagram] * zoom.value / 100))
+let pointerId: number | null = null
+let originX = 0
+let originY = 0
+let originScrollLeft = 0
+let originScrollTop = 0
+
 function changeZoom(amount: number) {
-  zoom.value = Math.min(250, Math.max(75, zoom.value + amount))
+  zoom.value = Math.min(250, Math.max(50, zoom.value + amount))
+}
+function resetView() {
+  zoom.value = 100
+  if (viewport.value) {
+    viewport.value.scrollLeft = 0
+    viewport.value.scrollTop = 0
+  }
+}
+function startDrag(event: PointerEvent) {
+  if (event.pointerType !== 'mouse' || event.button !== 0 || !viewport.value) return
+  pointerId = event.pointerId
+  originX = event.clientX
+  originY = event.clientY
+  originScrollLeft = viewport.value.scrollLeft
+  originScrollTop = viewport.value.scrollTop
+  dragging.value = true
+  viewport.value.setPointerCapture(event.pointerId)
+  event.preventDefault()
+}
+function moveDrag(event: PointerEvent) {
+  if (!dragging.value || pointerId !== event.pointerId || !viewport.value) return
+  viewport.value.scrollLeft = originScrollLeft - (event.clientX - originX)
+  viewport.value.scrollTop = originScrollTop - (event.clientY - originY)
+}
+function stopDrag(event: PointerEvent) {
+  if (pointerId !== event.pointerId) return
+  if (viewport.value?.hasPointerCapture(event.pointerId))
+    viewport.value.releasePointerCapture(event.pointerId)
+  pointerId = null
+  dragging.value = false
+}
+function loseCapture() {
+  pointerId = null
+  dragging.value = false
 }
 </script>
 
@@ -97,15 +144,16 @@ function changeZoom(amount: number) {
 
     <div v-else class="diagram-full">
       <div class="diagram-toolbar">
-        <span>상세 SVG · 가로/세로 스크롤 가능</span>
+        <span>마우스로 드래그하여 이동 · 터치/키보드는 스크롤</span>
         <div class="diagram-zoom" role="group" aria-label="다이어그램 배율">
-          <button type="button" aria-label="축소" :disabled="zoom<=75" @click="changeZoom(-25)">−</button>
+          <button type="button" aria-label="축소"  :disabled="zoom<=50" @click="changeZoom(-25)">−</button>
           <output>{{ zoom }}%</output>
           <button type="button" aria-label="확대" :disabled="zoom>=250" @click="changeZoom(25)">+</button>
+          <button type="button" class="reset-button" aria-label="100% 배율로 초기화" @click="resetView">초기화</button>
         </div>
       </div>
-      <div class="diagram-scroll" tabindex="0" aria-label="확대 가능한 SVG 구조도, 방향키 또는 스크롤로 이동">
-        <img :src="path" :alt="current.title + ' 전체 노드와 연결 관계'" :style="{width: zoom + '%'}" loading="lazy" />
+      <div ref="viewport" class="diagram-scroll" :class="{ dragging }" tabindex="0" aria-label="확대 가능한 구조도, 마우스 드래그 또는 방향키로 이동" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="stopDrag" @pointercancel="stopDrag" @lostpointercapture="loseCapture">
+        <img :src="path" :alt="current.title + ' 전체 노드와 연결 관계'" :style="{width: imageWidth + 'px'}" loading="lazy" draggable="false" />
       </div>
       <a class="diagram-original" :href="path" target="_blank" rel="noopener noreferrer">원본 SVG 큰 화면에서 열기 ↗</a>
     </div>
@@ -133,10 +181,12 @@ function changeZoom(amount: number) {
 .diagram-toolbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 12px; font-size:.75rem; color:var(--vp-c-text-2); }
 .diagram-zoom { display:flex; gap:8px; align-items:center; }
 .diagram-zoom button { border:1px solid var(--vp-c-divider); background:var(--vp-c-bg-soft); width:34px; height:34px; border-radius:8px; cursor:pointer; color:var(--vp-c-text-1); font-size:1.1rem; }
-.diagram-zoom button:disabled { opacity:.4; cursor:default; }
+ .diagram-zoom button:disabled { opacity:.4; cursor:default; }
+.diagram-zoom .reset-button { width:auto; font-size:.73rem; padding:0 10px; }
 .diagram-zoom output { min-width:48px; text-align:center; font-variant-numeric:tabular-nums; }
-.diagram-scroll { max-height:620px; min-height:240px; overflow:auto; border:1px solid var(--vp-c-divider); border-radius:12px; background:#111d31; }
-.diagram-scroll img { display:block; max-width:none; min-width:720px; height:auto; margin:0; }
+.diagram-scroll { max-height:620px; min-height:240px; overflow:auto; border:1px solid var(--vp-c-divider); border-radius:12px; background:#0f172a; cursor:grab; touch-action:pan-x pan-y; overscroll-behavior:contain; }
+.diagram-scroll.dragging { cursor:grabbing; user-select:none; }
+.diagram-scroll img { display:block; max-width:none; min-width:0; height:auto; margin:0; pointer-events:none; user-select:none; }
 .diagram-original { display:inline-block; margin-top:12px; font-size:.79rem; font-weight:600; }
 button:focus-visible, a:focus-visible, .diagram-scroll:focus-visible { outline:2px solid var(--vp-c-brand-1); outline-offset:2px; }
 @media(max-width:640px){

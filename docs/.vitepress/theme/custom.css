@@ -43,3 +43,9 @@
   .VPHome .main .text { font-size: clamp(1.8rem, 7.2vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: reduce) { .VPFeature, .portfolio-stats .stat-tile { transition: none; } }
+
+/* STEP 07 — consistent slate + teal technical portfolio palette */
+:root { --vp-c-brand-1:#176b78; --vp-c-brand-2:#208693; --vp-c-brand-3:#32a9af; --vp-c-brand-soft:rgba(27,128,136,.11); --vp-home-hero-name-background:linear-gradient(110deg,#146c83,#218b80); }
+.dark { --vp-c-brand-1:#80dbd4; --vp-c-brand-2:#5bc4cb; --vp-c-brand-3:#328eab; --vp-c-brand-soft:rgba(124,224,205,.14); --vp-home-hero-name-background:linear-gradient(115deg,#a6e2e9,#7ce0cd); }
+.VPHome .VPHero .main { padding-top:16px; }
+.VPHome .VPFeature:hover { border-color:var(--vp-c-brand-1); }
