@@ -1,0 +1,23 @@
+:root {
+  --vp-c-brand-1: #176b91;
+  --vp-c-brand-2: #2586ad;
+  --vp-c-brand-3: #39a1c4;
+  --vp-c-brand-soft: rgba(23, 107, 145, 0.12);
+  --vp-font-family-base: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #1b87b5 15%, #10516d);
+}
+.dark {
+  --vp-c-brand-1: #63b5d9;
+  --vp-c-brand-2: #4d9ebf;
+  --vp-c-brand-3: #26799d;
+  --vp-c-brand-soft: rgba(99, 181, 217, 0.14);
+  --vp-home-hero-name-background: linear-gradient(120deg, #a7def7, #55b2d8);
+}
+.VPHome .main .text { max-width: 800px; }
+.VPHome .main .tagline { max-width: 690px; }
+.VPFeature { transition: transform .16s ease; }
+.VPFeature:hover { transform: translateY(-2px); }
+.kicker { font-size: 0.73rem; letter-spacing: .16em; text-transform: uppercase; color: var(--vp-c-brand-1); font-weight: 700; }
+.technical-note { border-left: 3px solid var(--vp-c-brand-1); padding: 10px 16px; background: var(--vp-c-bg-soft); border-radius: 0 8px 8px 0; }
+.legend { color: var(--vp-c-text-2); font-size: .82rem; }
