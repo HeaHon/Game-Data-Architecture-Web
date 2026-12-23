@@ -1,0 +1,7 @@
+flowchart TB
+  Scope[DataScope] --> Registry["Type → IScopeContainer"]
+  Registry --> A[Addressable Container]
+  Registry --> P[Pool Container]
+  Registry --> N[NativeMemory Container]
+  Registry --> S[State Container]
+  Scope --> Cleanup["Dispose: child scopes → reverse registration"]

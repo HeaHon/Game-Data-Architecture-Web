@@ -21,3 +21,25 @@
 .kicker { font-size: 0.73rem; letter-spacing: .16em; text-transform: uppercase; color: var(--vp-c-brand-1); font-weight: 700; }
 .technical-note { border-left: 3px solid var(--vp-c-brand-1); padding: 10px 16px; background: var(--vp-c-bg-soft); border-radius: 0 8px 8px 0; }
 .legend { color: var(--vp-c-text-2); font-size: .82rem; }
+
+/* Portfolio home hierarchy and mobile navigation clarity */
+.VPHome .container { padding-bottom: 12px; }
+.VPHome .main .text { line-height: 1.27; letter-spacing: -.025em; }
+.VPHome .main .tagline { line-height: 1.7; }
+.VPHome .VPHero .actions { gap: 10px; }
+.VPFeatures .VPFeature { border-radius: 14px; }
+.VPDoc .content-container { max-width: 860px !important; }
+.VPDoc .vp-doc h2 { scroll-margin-top: 96px; }
+.portfolio-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 32px; }
+.portfolio-stats .stat-tile { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 20px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg-soft); border-radius: 13px; text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
+.portfolio-stats .stat-tile:hover { border-color: var(--vp-c-brand-1); transform: translateY(-2px); }
+.portfolio-stats .stat-tile strong { color: var(--vp-c-brand-1); font-size: clamp(1.8rem, 4vw, 2.35rem); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.portfolio-stats .stat-tile span { color: var(--vp-c-text-1); font-size: .86rem; font-weight: 650; }
+.portfolio-stats .stat-tile small { color: var(--vp-c-text-2); font-size: .73rem; line-height: 1.45; }
+@media (max-width: 680px) {
+  .portfolio-stats { grid-template-columns: 1fr; gap: 9px; }
+  .portfolio-stats .stat-tile { padding: 15px 18px; }
+  .portfolio-stats .stat-tile strong { font-size: 1.65rem; }
+  .VPHome .main .text { font-size: clamp(1.8rem, 7.2vw, 2.8rem); }
+}
+@media (prefers-reduced-motion: reduce) { .VPFeature, .portfolio-stats .stat-tile { transition: none; } }

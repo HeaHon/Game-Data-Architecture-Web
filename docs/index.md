@@ -35,6 +35,13 @@ features:
 
 <div class="kicker">EVIDENCE FIRST · ORIGINAL SOURCE · CONTROLLED EXPERIMENTS</div>
 
+
+<div class="portfolio-stats" aria-label="기술 포트폴리오 핵심 자료 규모">
+  <a class="stat-tile" href="/Game-Data-Architecture-Web/evolution/"><strong>04</strong><span>아키텍처 발전 단계</span><small>실제 Git 스냅샷 기반</small></a>
+  <a class="stat-tile" href="/Game-Data-Architecture-Web/source/"><strong>26</strong><span>공개된 원본 C# 파일</span><small>6개 시스템별 출처 연결</small></a>
+  <a class="stat-tile" href="/Game-Data-Architecture-Web/research/"><strong>210</strong><span>연구 통과 조합</span><small>전체 계획 299개 중</small></a>
+</div>
+
 ## 이 사이트에서 확인할 수 있는 것
 
 이 포트폴리오는 **데이터를 어디에 저장할지**보다 **누가 소유하고, 언제 해제하며, 외부에 어떤 방법으로 제공할지**를 탐구합니다. 기존 팀 게임의 실제 구현, 별도 작성한 공개 예제, DB 연구 실측, 미래 설계안을 명확히 구분합니다.

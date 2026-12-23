@@ -1,0 +1,8 @@
+flowchart TB
+  Game[Game Application] --> Root[Composition Root]
+  Root --> DI[DI Framework]
+  Root --> Data[Data Framework]
+  Root --> Resource[Resource Framework]
+  DI --> DotNet[.NET API]
+  Data --> DotNet
+  Resource --> DotNet

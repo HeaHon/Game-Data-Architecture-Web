@@ -6,14 +6,7 @@
 
 Scope가 부모/자식 구조와 상태 소유를 다루면서 `AddressableContainer`, `ObjectPoolContainer`, `NativeMemoryContainer`를 직접 보유합니다. 종료 전파와 자원 정리가 중요한 책임이 되었습니다.
 
-```mermaid
-flowchart TD
-  Parent[Parent Scope] --> Child[Child Scope]
-  Child --> State[Local States]
-  Child --> Addressables[Addressable Container]
-  Child --> Pool[Object Pool Container]
-  Child --> Native[Native Memory Container]
-```
+<div class="architecture-diagram" role="group" aria-label="계층형 DataScope · 자원 관리"><img src="/Game-Data-Architecture-Web/diagrams/scope.svg" alt="부모와 자식 Scope, 상태와 Addressable·Pool·NativeMemory 컨테이너 소유 관계" loading="lazy" /></div>
 
 ## 구조적 한계
 

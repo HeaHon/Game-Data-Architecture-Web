@@ -1,0 +1,8 @@
+flowchart TB
+  Template["JSON Template"] --> Factory[CardFactory]
+  Factory --> Instance["CardInstance / Grade / ResolvedVariables"]
+  Instance --> Trigger[ON_PLAY Trigger]
+  Trigger --> Processor[CardEffectProcessor]
+  Processor --> Registry[Action Handler Registry]
+  Registry --> Action[DEAL_DAMAGE]
+  Action --> Combat[CombatPipeline]
