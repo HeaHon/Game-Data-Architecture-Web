@@ -11,6 +11,12 @@
 | 05 | CardFactory / Action Processor | 6 | [원본 디렉터리](https://github.com/HeaHon/Game-Data-Architecture/tree/main/source-excerpts/05-data-driven/original) |
 | 06 | Combat Pipeline / Effect | 8 | [원본 디렉터리](https://github.com/HeaHon/Game-Data-Architecture/tree/main/source-excerpts/06-combat/original) |
 
+## 원본 파일 검색
+
+시스템별 필터와 검색으로 원하는 C# 파일을 찾을 수 있습니다. 원본은 GitHub에서 열립니다.
+
+<SourceExplorer />
+
 원본 파일은 해당 Git 시점의 실제 코드이며 전체 게임의 독립 빌드 패키지가 아닙니다. 출처 파일의 개인 이름 디렉터리는 현재 기술 문서에서 익명화되어 있습니다.
 
 [출처 Manifest](https://github.com/HeaHon/Game-Data-Architecture/blob/main/source-excerpts/SOURCE_MANIFEST.json) · [연구/문서 저장소](https://github.com/HeaHon/Game-Data-Architecture)

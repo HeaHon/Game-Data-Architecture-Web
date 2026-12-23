@@ -3,6 +3,8 @@ import type { Theme } from 'vitepress'
 import EvolutionTimeline from '../components/EvolutionTimeline.vue'
 import CardVariableDemo from '../components/CardVariableDemo.vue'
 import ResearchBars from '../components/ResearchBars.vue'
+import ArchitectureCompare from '../components/ArchitectureCompare.vue'
+import SourceExplorer from '../components/SourceExplorer.vue'
 import './custom.css'
 
 export default {
@@ -11,5 +13,7 @@ export default {
     app.component('EvolutionTimeline', EvolutionTimeline)
     app.component('CardVariableDemo', CardVariableDemo)
     app.component('ResearchBars', ResearchBars)
+    app.component('ArchitectureCompare', ArchitectureCompare)
+    app.component('SourceExplorer', SourceExplorer)
   }
 } satisfies Theme
