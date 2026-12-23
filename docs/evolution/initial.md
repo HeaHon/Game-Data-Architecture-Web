@@ -6,7 +6,7 @@
 
 `GameDatabaseManager`가 `StaticRoot` · `Persistent` · 활성 Scope 인덱스를 관리합니다. 초기 `DataScope`는 상태 저장용 문자열 키 딕셔너리와 Addressable Container를 보유합니다.
 
-<div class="architecture-diagram" role="group" aria-label="초기 GameDatabaseManager · Scope"><img src="/Game-Data-Architecture-Web/diagrams/initial.svg" alt="초기 관리자, StaticRoot, Persistent, Scope Index, DataScope와 로컬 상태·Addressable 자원 사이 관계" loading="lazy" /></div>
+<div class="architecture-diagram" role="group" aria-label="초기 GameDatabaseManager · Scope"><img src="/diagrams/initial.svg" alt="초기 관리자, StaticRoot, Persistent, Scope Index, DataScope와 로컬 상태·Addressable 자원 사이 관계" loading="lazy" /></div>
 
 ## 얻은 것
 
