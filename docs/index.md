@@ -3,13 +3,13 @@ layout: home
 hero:
   name: "Game Data Architecture"
   text: "게임 데이터의 소유권과 생명주기를 설계하다"
-  tagline: "초기 관리자 → DataScope → Container → Holder / Handle. 실제 게임 코드에서 출발해 데이터 주도 시스템과 DB 런타임 연구까지 이어지는 기술 포트폴리오."
+  tagline: "실제 C# 구현의 설계 변화, 데이터 주도 전투 시스템, SQLite 실험 결과를 원본 코드와 함께 검증할 수 있는 기술 포트폴리오."
   actions:
     - theme: brand
       text: 아키텍처 변천사
       link: /evolution/
     - theme: alt
-      text: 원본 소스코드 보기
+      text: 코드 탐색
       link: /source/
     - theme: alt
       text: SQLite 연구
@@ -48,6 +48,15 @@ features:
 
 <EvolutionTimeline />
 
+## 처음 방문한다면
+
+1. [아키텍처 발전 과정](/evolution/)에서 소유권과 생명주기 문제를 확인합니다.
+2. [원본 C# 소스 탐색](/source/)으로 실제 구현 근거를 살펴봅니다.
+3. [카드·전투 실행 흐름](/systems/cards)에서 데이터를 행동으로 변환하는 구조를 탐색합니다.
+4. [SQLite 연구 대시보드](/research/)에서 측정 조건과 한계를 함께 확인합니다.
+
+이 사이트는 구현한 기능, 독립 설명 예제, 실험 결과, 향후 미구현 설계를 **서로 구분하여 제시합니다.**
+
 ## 자료의 역할
 
 | 구분 | 여기서 제공하는 것 | 정식 자료 |
@@ -56,6 +65,12 @@ features:
 | Data-Driven | 카드·전투 처리 흐름 / 중립 데모 | [기술 문서](https://github.com/HeaHon/Game-Data-Architecture/tree/main/docs) |
 | Database | 벤치마크를 읽는 방법과 한계 | [SQLiteMemoryEngine](https://github.com/HeaHon/SQLiteMemoryEngine) |
 | Future | DI · Data · Resource 분리 제안 | [미구현 아키텍처 설계](https://github.com/HeaHon/Game-Data-Architecture/blob/main/docs/09-modular-framework.md) |
+
+## 관련 GitHub 저장소
+
+- [Game-Data-Architecture — 실제 C# 원본 및 기술 문서](https://github.com/HeaHon/Game-Data-Architecture)
+- [SQLiteMemoryEngine — DB 연구 구현과 측정 자료](https://github.com/HeaHon/SQLiteMemoryEngine)
+- [Game-Data-Architecture-Web — 이 사이트의 공개 소스코드](https://github.com/HeaHon/Game-Data-Architecture-Web)
 
 ::: tip 범위
 웹사이트는 정적 기술 설명과 시각화를 제공하며 실제 Unity 프로젝트의 실행 버전이나 연구 결과를 실시간 조회하는 서버가 아닙니다. PDF 제출본과는 독립적으로 관리합니다.

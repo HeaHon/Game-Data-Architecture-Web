@@ -19,7 +19,8 @@ export default defineConfig({
       { text: 'Evolution', link: '/evolution/' },
       { text: 'Systems', link: '/systems/cards' },
       { text: 'Research', link: '/research/' },
-      { text: 'Source', link: '/source/' }
+      { text: 'Source', link: '/source/' },
+      { text: 'GitHub', link: 'https://github.com/HeaHon/Game-Data-Architecture' }
     ],
     sidebar: [
       { text: 'Introduction', items: [
@@ -48,7 +49,7 @@ export default defineConfig({
       ] }
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/HeaHon/Game-Data-Architecture' }
+      { icon: 'github', link: 'https://github.com/HeaHon/Game-Data-Architecture-Web' }
     ],
     search: { provider: 'local' },
     footer: {
