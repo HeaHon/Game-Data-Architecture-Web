@@ -6,6 +6,7 @@ import ResearchBars from '../components/ResearchBars.vue'
 import ArchitectureCompare from '../components/ArchitectureCompare.vue'
 import SourceExplorer from '../components/SourceExplorer.vue'
 import CardCombatFlow from '../components/CardCombatFlow.vue'
+import ResearchDashboard from '../components/ResearchDashboard.vue'
 import './custom.css'
 
 export default {
@@ -17,5 +18,6 @@ export default {
     app.component('ArchitectureCompare', ArchitectureCompare)
     app.component('SourceExplorer', SourceExplorer)
     app.component('CardCombatFlow', CardCombatFlow)
+    app.component('ResearchDashboard', ResearchDashboard)
   }
 } satisfies Theme
