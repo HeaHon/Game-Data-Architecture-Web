@@ -6,7 +6,7 @@
 
 Scope는 컨테이너의 구체 동작 대신 등록과 소유권 이전, 부모 탐색, 역순 정리 계약을 담당합니다.
 
-<div class="architecture-diagram" role="group" aria-label="등록형 Container · 소유권 분리"><img src="/diagrams/container.svg" alt="DataScope가 타입별 IScopeContainer를 등록하고 역순으로 정리하는 구조" loading="lazy" /></div>
+<DiagramViewer diagram="container" />
 
 ## 확인해야 할 불변식
 

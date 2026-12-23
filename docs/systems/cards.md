@@ -4,7 +4,7 @@
 
 ## 처리 흐름
 
-<div class="architecture-diagram" role="group" aria-label="카드 JSON → 액션 처리 흐름"><img src="/diagrams/cards.svg" alt="카드 템플릿, Factory, Instance, Trigger, Processor, Handler, CombatPipeline" loading="lazy" /></div>
+<DiagramViewer diagram="cards" />
 
 ## 등급별 변수 해결 예시
 
