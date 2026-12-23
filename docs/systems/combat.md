@@ -15,6 +15,10 @@ flowchart TD
   Apply --> Notify[After-Apply Notifications]
 ```
 
+## 카드 실행에서 CombatPipeline까지
+
+[카드 데이터 처리 흐름 뷰어](/systems/cards#카드에서-전투-효과까지-인터랙티브-추적)에서 JSON → 인스턴스 변수 → Handler → CombatPipeline → Modifier / Apply 단계를 직접 선택할 수 있습니다. 실제 상태 효과와 유물 Modifier는 이 정적 예제에서 실행하지 않습니다.
+
 ## 핵심 구분
 
 - `CombatEffectContext`: 효과와 Source/Target/변숫값을 함께 전달하는 실행 문맥.

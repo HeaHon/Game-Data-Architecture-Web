@@ -5,6 +5,7 @@ import CardVariableDemo from '../components/CardVariableDemo.vue'
 import ResearchBars from '../components/ResearchBars.vue'
 import ArchitectureCompare from '../components/ArchitectureCompare.vue'
 import SourceExplorer from '../components/SourceExplorer.vue'
+import CardCombatFlow from '../components/CardCombatFlow.vue'
 import './custom.css'
 
 export default {
@@ -15,5 +16,6 @@ export default {
     app.component('ResearchBars', ResearchBars)
     app.component('ArchitectureCompare', ArchitectureCompare)
     app.component('SourceExplorer', SourceExplorer)
+    app.component('CardCombatFlow', CardCombatFlow)
   }
 } satisfies Theme
